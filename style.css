@@ -525,6 +525,7 @@ span {
   background: #f0f4f8;
   display: flex;
   justify-content: center; /* Center the container horizontally */
+align-items: center;
 }
 
 .contact-container {
