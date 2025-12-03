@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="tab_logo.png" style="border-radius: 50%;">
+  <title>Projects - Samrat Ghimire</title>
+  
+  <link rel="stylesheet" href="style.css"> 
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  
+  <style>
+    body { padding-top: 100px; }
+    :root { --ai-accent: #10b981; --design-accent: #f59e0b; }
+
+    /* Layout */
+    .container { max-width: 1400px; margin: 0 auto; padding: 2rem 5%; }
+    .search-section { margin-bottom: 3rem; text-align: center; }
+    .search-box { max-width: 600px; margin: 0 auto; position: relative; }
+    .search-box input { width: 100%; padding: 1.5rem 2rem; border: 2px solid #e0e0e0; border-radius: 3rem; font-size: 1.6rem; outline: none; transition: 0.3s; }
+    .search-box input:focus { border-color: var(--main-color); }
+    .search-box i { position: absolute; right: 2rem; top: 50%; transform: translateY(-50%); font-size: 2rem; color: var(--main-color); }
+
+    .top-projects { margin-bottom: 4rem; }
+    .section-title { font-size: 3rem; text-align: center; margin-bottom: 2rem; }
+    .top-projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+    .projects-dual-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 4rem; }
+    .project-section { background: white; border-radius: 2rem; padding: 3rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .project-section.ai-ml { border-top: 4px solid var(--ai-accent); }
+    .project-section.design { border-top: 4px solid var(--design-accent); }
+    .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+    .section-header i { font-size: 3rem; }
+    .ai-ml .section-header i { color: var(--ai-accent); }
+    .design .section-header i { color: var(--design-accent); }
+    .section-header h2 { font-size: 2.5rem; }
+
+    /* Cards */
+    .project-card { background: white; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 2px 15px rgba(0,0,0,0.1); transition: 0.3s; cursor: pointer; margin-bottom: 2rem; position: relative; display: flex; flex-direction: column; height: 100%; }
+    .project-card:hover { transform: translateY(-5px); box-shadow: 0 5px 25px rgba(0,0,0,0.15); }
+    .project-image-container { width: 100%; height: 220px; position: relative; overflow: hidden; background: #f0f0f0; }
+    .project-image { width: 100%; height: 100%; object-fit: cover; }
+    .video-badge { position: absolute; top: 1rem; right: 1rem; background: rgba(0, 123, 255, 0.9); color: white; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem; }
+    .project-content { padding: 2rem; flex-grow: 1; display: flex; flex-direction: column; }
+    .project-title { font-size: 2rem; margin-bottom: 1rem; color: var(--text-color); }
+    .project-description { font-size: 1.4rem; color: #666; margin-bottom: 1.5rem; line-height: 1.6; flex-grow: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.5rem; }
+    .tag { padding: 0.5rem 1.2rem; background: #f0f0f0; border-radius: 2rem; font-size: 1.2rem; color: var(--text-color); }
+    .project-actions { display: flex; gap: 1rem; margin-top: auto; }
+    .btn-secondary { background: transparent; border: 2px solid var(--main-color); color: var(--main-color); flex: 1; padding: 1rem 2rem; border-radius: 2rem; font-size: 1.4rem; cursor: pointer; transition: 0.3s; text-align: center; }
+    .btn-secondary:hover { background: var(--main-color); color: white; }
+    .btn-primary { background: var(--main-color); color: white; border: none; flex: 1; padding: 1rem 2rem; border-radius: 2rem; font-size: 1.4rem; cursor: pointer; transition: 0.3s; text-align: center; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .view-more-btn { width: 100%; margin-top: 2rem; }
+
+    /* Modal */
+    .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); overflow-y: auto; }
+    .modal-content { background: white; margin: 5% auto; padding: 0; border-radius: 2rem; width: 90%; max-width: 900px; position: relative; }
+    .modal-header { position: relative; height: 400px; overflow: hidden; border-radius: 2rem 2rem 0 0; background: #000; }
+    .modal-header img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-header video { width: 100%; height: 100%; object-fit: contain; }
+    .modal-body { padding: 3rem; }
+    .close { position: absolute; top: 2rem; right: 2rem; font-size: 3rem; color: white; background: rgba(0,0,0,0.5); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; }
+    .close:hover { background: rgba(0,0,0,0.8); }
+    .media-toggle { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; gap: 1rem; z-index: 10; }
+    .media-toggle button { padding: 1rem 2rem; background: rgba(255, 255, 255, 0.9); border: none; border-radius: 2rem; cursor: pointer; font-size: 1.4rem; transition: 0.3s; }
+    .media-toggle button.active { background: var(--main-color); color: white; }
+    .modal-title { font-size: 3rem; margin-bottom: 2rem; }
+    .modal-links { display: flex; gap: 1rem; margin-top: 3rem; }
+    .empty-state { text-align: center; padding: 4rem 2rem; color: #999; }
+    .empty-state i { font-size: 6rem; margin-bottom: 1rem; }
+
+    @media (max-width: 968px) {
+      .projects-dual-layout, .top-projects-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 1rem 3%; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">Samrat <span>Ghimire</span></a>
+  <nav class="navbar">
+    <a href="index.html#home">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#skill">Skills</a>
+    <a href="projects.html" class="active" style="color: var(--main-color); border-bottom: 3px solid var(--main-color);">Projects</a>
+    <a href="blog.html">Blog</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+  <a href="index.html#contact" class="gradient-btn">Contact Me</a>
+  <i class="bx bx-menu" id="menu-icon"></i>
+</header>
+
+<div class="container">
+  <div class="search-section">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search projects..." oninput="searchProjects()">
+      <i class='bx bx-search'></i>
+    </div>
+  </div>
+
+  <div class="top-projects">
+    <h2 class="section-title">Top <span>Projects</span></h2>
+    <div class="top-projects-grid" id="topProjectsGrid"></div>
+  </div>
+
+  <div class="projects-dual-layout">
+    <div class="project-section ai-ml">
+      <div class="section-header"><i class='bx bx-brain'></i><h2>AI/ML Projects</h2></div>
+      <div id="aiMlProjects"></div>
+      <button class="btn-primary view-more-btn" onclick="viewAllProjects('ai-ml')">View All AI/ML Projects</button>
+    </div>
+    <div class="project-section design">
+      <div class="section-header"><i class='bx bx-palette'></i><h2>Design & Frontend</h2></div>
+      <div id="designProjects"></div>
+      <button class="btn-primary view-more-btn" onclick="viewAllProjects('design')">View All Design Projects</button>
+    </div>
+  </div>
+</div>
+
+<div id="projectModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header" id="modalHeader">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img id="modalImage" src="" alt="" style="display: none;">
+      <iframe id="modalVideo" src="" frameborder="0" allowfullscreen style="display: none;"></iframe>
+      <div class="media-toggle" id="mediaToggle" style="display: none;">
+        <button onclick="showImage()">📷 Image</button>
+        <button onclick="showVideo()">🎥 Video</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="social-icons">
+    <a href="https://github.com/SamratGhimire01" target="_blank"><i class="bx bxl-github"></i></a>
+    <a href="https://www.linkedin.com/in/samratghimire01/" target="_blank"><i class="bx bxl-linkedin"></i></a>
+    <a href="https://www.instagram.com/samratghimire01/" target="_blank"><i class="bx bxl-instagram-alt"></i></a>
+    <a href="https://www.facebook.com/samratghimire01" target="_blank"><i class="bx bxl-facebook"></i></a>
+  </div>
+  <ul class="list">
+    <li><a href="#">FAQ</a></li>
+    <li><a href="index.html#service">Services</a></li>
+    <li><a href="index.html#about">About Me</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <p class="copyright">&copy; 2025 Samrat Ghimire. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  let projects = [];
+  let filteredProjects = [];
+
+  window.addEventListener('DOMContentLoaded', () => {
+    // --- HARDCODED DATA FOR DEPLOYMENT ---
+    projects = [
+        // 1. SSC (AI Features)
+        { 
+            id: 1, 
+            category: 'ai-ml', // Changed to AI/ML based on description
+            title: 'SSC - Smart Study Companion', 
+            image: 'project3.png', 
+            videoUrl: '', 
+            shortDesc: 'AI-powered educational platform with study tools.', 
+            fullDesc: 'A comprehensive platform designed to help students study smarter. It provides a variety of resources and tools to enhance the learning experience, integrated with AI features to personalize study plans and answer queries.', 
+            technologies: ['Python', 'AI/ML', 'Web Dev'], 
+            tags: ['EdTech', 'AI', 'Education'], 
+            featured: true, 
+            demoUrl: 'https://www.figma.com/design/qZWsXaLamqmRHEYVspQzEI/SSC?node-id=0-1&t=P4Ij8nlRzNj0RXwZ-1' 
+        },
+
+        // 2. Save Through Me
+        { 
+            id: 2, 
+            category: 'design', 
+            title: 'Save Through Me', 
+            image: 'project2.png', 
+            videoUrl: '', 
+            shortDesc: 'Fintech platform for strict savings and product reviews.', 
+            fullDesc: 'A financial discipline platform that helps users strictly save money while providing insights. It also features a review system where users can check reviews of their desired products before purchasing to ensure smart spending.', 
+            technologies: ['Figma', 'React', 'Fintech'], 
+            tags: ['Finance', 'UI/UX', 'Mobile App'], 
+            featured: true, 
+            demoUrl: 'https://www.figma.com/design/QrotsOfGsjr2lj625OU3T1/Saving-APP?node-id=1-1218&t=LqVjU0npcLxzl2T2-1' 
+        },
+
+        // 3. BookRecycle Nepal
+        { 
+            id: 3, 
+            category: 'design', 
+            title: 'BookRecycle Nepal', 
+            image: 'project1.png', 
+            videoUrl: '', 
+            shortDesc: 'E-commerce platform for buying and selling used books.', 
+            fullDesc: 'Comprehensive front-end prototype for an e-commerce platform that solves the problem of expensive educational materials and paper waste in Nepal.', 
+            technologies: ['HTML', 'CSS', 'JavaScript'], 
+            tags: ['E-commerce', 'Social Impact', 'Web'], 
+            featured: true, 
+            demoUrl: 'https://codesandbox.io/p/sandbox/github/SamratGhimire01/Book_Recycle_Nepal?file=%2Findex.html' 
+        },
+
+        // 4. SVerdict
+        { 
+            id: 4, 
+            category: 'design', 
+            title: 'SVerdict', 
+            image: 'project5.png', 
+            videoUrl: '', 
+            shortDesc: 'Community-driven product review hub.', 
+            fullDesc: 'A platform dedicated to informed decision making. It helps users know the review of their desired products before buying. Users can also contribute by giving their own reviews on products they have used.', 
+            technologies: ['Web Dev', 'Database', 'UI Design'], 
+            tags: ['Reviews', 'Community', 'Platform'], 
+            featured: false, 
+            demoUrl: 'https://www.figma.com/design/Mblt0XV0ec2PRm2ndMVewl/REVIEW-APP-AND-WEB?node-id=1-3576&t=LqVjU0npcLxzl2T2-1' 
+        },
+
+        // 5. Rock, Paper, Scissors Game
+        { 
+            id: 5, 
+            category: 'ai-ml', 
+            title: 'Rock, Paper, Scissors', 
+            image: 'project4.png', 
+            videoUrl: '', 
+            shortDesc: 'Python console game with random AI logic.', 
+            fullDesc: 'A classic hand game implemented in Python. Features include user input validation, random AI choice generation, and real-time score tracking. Built for console play with clean, readable, and efficient code.', 
+            technologies: ['Python', 'Game Logic', 'Random Module'], 
+            tags: ['Python', 'Game Dev', 'Beginner'], 
+            featured: false, 
+            demoUrl: 'https://github.com/SamratGhimire01/Project_-Rock_Paper_Scissors-' 
+        }
+    ];
+    
+    filteredProjects = [...projects];
+    renderAllProjects();
+    
+    // Hash handling for scroll
+    if (window.location.hash) {
+      setTimeout(() => {
+        const id = window.location.hash.substring(1);
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+          el.style.backgroundColor = 'rgba(16, 185, 129, 0.1)';
+          setTimeout(() => el.style.backgroundColor = '', 2000);
+        }
+      }, 500);
+    }
+  });
+
+  function renderAllProjects() {
+    renderGrid('topProjectsGrid', filteredProjects.filter(p => p.featured).slice(0, 5));
+    renderGrid('aiMlProjects', filteredProjects.filter(p => p.category === 'ai-ml' && !p.featured));
+    renderGrid('designProjects', filteredProjects.filter(p => p.category === 'design' && !p.featured));
+  }
+
+  function renderGrid(elementId, items) {
+    const grid = document.getElementById(elementId);
+    if (!grid) return;
+    if (items.length === 0) {
+      grid.innerHTML = '<div class="empty-state"><i class="bx bx-folder"></i><p>No projects found.</p></div>';
+      return;
+    }
+    grid.innerHTML = items.map(p => createProjectCard(p)).join('');
+  }
+
+  function createProjectCard(project) {
+    return `
+      <div class="project-card" id="${project.id}" onclick="openProjectModal(${project.id})">
+        <div class="project-image-container">
+          <img src="${project.image}" alt="${project.title}" class="project-image">
+          ${project.videoUrl ? '<div class="video-badge"><i class="bx bx-video"></i> Video</div>' : ''}
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">${project.title}</h3>
+          <p class="project-description">${project.shortDesc}</p>
+          <div class="project-tags">${project.technologies.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          <div class="project-actions">
+            ${project.videoUrl ? `<button class="btn-primary" onclick="event.stopPropagation(); openProjectModal(${project.id}); showVideo();">Watch</button>` : ''}
+            <button class="btn-secondary" onclick="event.stopPropagation(); openProjectModal(${project.id})">Details</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // --- MODAL FUNCTIONS ---
+  function openProjectModal(id) {
+    const project = projects.find(p => p.id === id);
+    if (!project) return;
+    
+    document.getElementById('modalImage').src = project.image;
+    document.getElementById('modalImage').style.display = 'block';
+    document.getElementById('modalVideo').style.display = 'none';
+
+    if (project.videoUrl) {
+      document.getElementById('modalVideo').src = project.videoUrl;
+      document.getElementById('mediaToggle').style.display = 'flex';
+    } else {
+      document.getElementById('mediaToggle').style.display = 'none';
+    }
+
+    document.getElementById('modalBody').innerHTML = `
+      <h2 class="modal-title">${project.title}</h2>
+      <p class="modal-description">${project.fullDesc}</p>
+      <div class="modal-section" style="margin-top:2rem">
+        <h3 style="font-size:1.6rem; margin-bottom:1rem">Technolgies & Tags</h3>
+        <div class="project-tags">
+            ${project.technologies.map(t => `<span class="tag" style="background:var(--main-color); color:white">${t}</span>`).join('')}
+            ${project.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+        </div>
+      </div>
+      <div class="modal-links">
+        ${project.demoUrl ? `<a href="${project.demoUrl}" class="btn-primary" target="_blank">View Live / Code</a>` : ''}
+      </div>
+    `;
+    document.getElementById('projectModal').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('projectModal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+    document.getElementById('modalVideo').src = '';
+  }
+
+  function showImage() {
+    document.getElementById('modalImage').style.display = 'block';
+    document.getElementById('modalVideo').style.display = 'none';
+  }
+
+  function showVideo() {
+    document.getElementById('modalImage').style.display = 'none';
+    document.getElementById('modalVideo').style.display = 'block';
+  }
+
+  function viewAllProjects(cat) {
+    filteredProjects = projects.filter(p => p.category === cat);
+    renderAllProjects();
+    document.querySelector('.top-projects').scrollIntoView({behavior:'smooth'});
+  }
+
+  function searchProjects() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    filteredProjects = projects.filter(p => p.title.toLowerCase().includes(q) || p.tags.some(t => t.toLowerCase().includes(q)));
+    renderAllProjects();
+  }
+  
+  window.onclick = function(e) { if(e.target == document.getElementById('projectModal')) closeModal(); }
+</script>
+</body>
+</html>
