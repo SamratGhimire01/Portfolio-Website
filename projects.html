@@ -40,6 +40,7 @@
     .project-image-container { width: 100%; height: 220px; position: relative; overflow: hidden; background: #f0f0f0; }
     .project-image { width: 100%; height: 100%; object-fit: cover; }
     .video-badge { position: absolute; top: 1rem; right: 1rem; background: rgba(0, 123, 255, 0.9); color: white; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem; }
+    .gallery-badge { position: absolute; top: 1rem; left: 1rem; background: rgba(0, 0, 0, 0.7); color: white; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem; }
     .project-content { padding: 2rem; flex-grow: 1; display: flex; flex-direction: column; }
     .project-title { font-size: 2rem; margin-bottom: 1rem; color: var(--text-color); }
     .project-description { font-size: 1.4rem; color: #666; margin-bottom: 1.5rem; line-height: 1.6; flex-grow: 1; }
@@ -55,15 +56,24 @@
     /* Modal */
     .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); overflow-y: auto; }
     .modal-content { background: white; margin: 5% auto; padding: 0; border-radius: 2rem; width: 90%; max-width: 900px; position: relative; }
-    .modal-header { position: relative; height: 400px; overflow: hidden; border-radius: 2rem 2rem 0 0; background: #000; }
-    .modal-header img { width: 100%; height: 100%; object-fit: cover; }
-    .modal-header video { width: 100%; height: 100%; object-fit: contain; }
+    .modal-header { position: relative; height: 400px; overflow: hidden; border-radius: 2rem 2rem 0 0; background: #000; display: flex; align-items: center; justify-content: center; }
+    .modal-header img, .modal-header video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+    .modal-header video { object-fit: contain; }
     .modal-body { padding: 3rem; }
-    .close { position: absolute; top: 2rem; right: 2rem; font-size: 3rem; color: white; background: rgba(0,0,0,0.5); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; }
+    .close { position: absolute; top: 2rem; right: 2rem; font-size: 3rem; color: white; background: rgba(0,0,0,0.5); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 20; }
     .close:hover { background: rgba(0,0,0,0.8); }
-    .media-toggle { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; gap: 1rem; z-index: 10; }
+    
+    /* Gallery Navigation */
+    .gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 100%; display: flex; justify-content: space-between; padding: 0 1rem; z-index: 15; }
+    .gallery-nav button { background: rgba(255,255,255,0.7); border: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 2rem; transition: 0.3s; }
+    .gallery-nav button:hover { background: white; transform: scale(1.1); }
+    
+    .media-toggle { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; gap: 1rem; z-index: 15; }
     .media-toggle button { padding: 1rem 2rem; background: rgba(255, 255, 255, 0.9); border: none; border-radius: 2rem; cursor: pointer; font-size: 1.4rem; transition: 0.3s; }
     .media-toggle button.active { background: var(--main-color); color: white; }
+    .media-toggle button:hover:not(.active) { background: white; }
+    
+    .image-counter { position: absolute; bottom: 2rem; right: 2rem; background: rgba(0,0,0,0.7); color: white; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 1.2rem; z-index: 15; }
     .modal-title { font-size: 3rem; margin-bottom: 2rem; }
     .modal-links { display: flex; gap: 1rem; margin-top: 3rem; }
     .empty-state { text-align: center; padding: 4rem 2rem; color: #999; }
@@ -124,11 +134,24 @@
   <div class="modal-content">
     <div class="modal-header" id="modalHeader">
       <span class="close" onclick="closeModal()">&times;</span>
+      
+      <!-- Gallery Navigation -->
+      <div class="gallery-nav" id="galleryNav" style="display: none;">
+        <button onclick="prevImage()"><i class='bx bx-chevron-left'></i></button>
+        <button onclick="nextImage()"><i class='bx bx-chevron-right'></i></button>
+      </div>
+      
+      <!-- Media Display -->
       <img id="modalImage" src="" alt="" style="display: none;">
-      <iframe id="modalVideo" src="" frameborder="0" allowfullscreen style="display: none;"></iframe>
+      <video id="modalVideo" controls style="display: none;"></video>
+      
+      <!-- Image Counter -->
+      <div class="image-counter" id="imageCounter" style="display: none;">1/1</div>
+      
+      <!-- Media Toggle (Image/Video) -->
       <div class="media-toggle" id="mediaToggle" style="display: none;">
-        <button onclick="showImage()">📷 Image</button>
-        <button onclick="showVideo()">🎥 Video</button>
+        <button onclick="showImage()" id="imageToggleBtn">📷 Image</button>
+        <button onclick="showVideo()" id="videoToggleBtn">🎥 Video</button>
       </div>
     </div>
     <div class="modal-body" id="modalBody"></div>
@@ -156,6 +179,9 @@
 <script>
   let projects = [];
   let filteredProjects = [];
+  let currentProject = null;
+  let currentImageIndex = 0;
+  let showingVideo = false;
 
   window.addEventListener('DOMContentLoaded', () => {
     // --- HARDCODED DATA FOR DEPLOYMENT ---
@@ -163,9 +189,10 @@
         // 1. SSC (AI Features)
         { 
             id: 1, 
-            category: 'ai-ml', // Changed to AI/ML based on description
+            category: 'ai-ml',
             title: 'SSC - Smart Study Companion', 
-            image: 'project3.png', 
+            image: 'images/project3.png', 
+            gallery: ['images/project3.png'],
             videoUrl: '', 
             shortDesc: 'AI-powered educational platform with study tools.', 
             fullDesc: 'A comprehensive platform designed to help students study smarter. It provides a variety of resources and tools to enhance the learning experience, integrated with AI features to personalize study plans and answer queries.', 
@@ -180,7 +207,8 @@
             id: 2, 
             category: 'design', 
             title: 'Save Through Me', 
-            image: 'project2.png', 
+            image: 'images/project2.png', 
+            gallery: ['images/project2.png'],
             videoUrl: '', 
             shortDesc: 'Fintech platform for strict savings and product reviews.', 
             fullDesc: 'A financial discipline platform that helps users strictly save money while providing insights. It also features a review system where users can check reviews of their desired products before purchasing to ensure smart spending.', 
@@ -195,7 +223,8 @@
             id: 3, 
             category: 'design', 
             title: 'BookRecycle Nepal', 
-            image: 'project1.png', 
+            image: 'images/project1.png', 
+            gallery: ['images/project1.png'],
             videoUrl: '', 
             shortDesc: 'E-commerce platform for buying and selling used books.', 
             fullDesc: 'Comprehensive front-end prototype for an e-commerce platform that solves the problem of expensive educational materials and paper waste in Nepal.', 
@@ -210,7 +239,8 @@
             id: 4, 
             category: 'design', 
             title: 'SVerdict', 
-            image: 'project5.png', 
+            image: 'images/project5.png', 
+            gallery: ['images/project5.png'],
             videoUrl: '', 
             shortDesc: 'Community-driven product review hub.', 
             fullDesc: 'A platform dedicated to informed decision making. It helps users know the review of their desired products before buying. Users can also contribute by giving their own reviews on products they have used.', 
@@ -225,7 +255,8 @@
             id: 5, 
             category: 'ai-ml', 
             title: 'Rock, Paper, Scissors', 
-            image: 'project4.png', 
+            image: 'images/project4.png', 
+            gallery: ['images/project4.png'],
             videoUrl: '', 
             shortDesc: 'Python console game with random AI logic.', 
             fullDesc: 'A classic hand game implemented in Python. Features include user input validation, random AI choice generation, and real-time score tracking. Built for console play with clean, readable, and efficient code.', 
@@ -233,6 +264,25 @@
             tags: ['Python', 'Game Dev', 'Beginner'], 
             featured: false, 
             demoUrl: 'https://github.com/SamratGhimire01/Project_-Rock_Paper_Scissors-' 
+        },
+        
+        // 6. CSV Data Utility (CLI Tool) - With Gallery
+        { 
+            id: 6, 
+            category: 'ai-ml', 
+            title: 'CSV Data Utility (CLI Tool)', 
+            image: 'images/cli_execution.png',
+            gallery: [
+                'images/cli_execution.png',
+                'images/data_transformation.png'
+            ],
+            videoUrl: 'videos/cli_demo.mp4', // Example video URL (you can add actual video)
+            shortDesc: 'Python CLI tool for cleaning and standardizing CSV datasets.', 
+            fullDesc: 'A professional command-line tool built in Python to automatically clean and standardize CSV files. The utility removes rows with missing values, strips unnecessary whitespace, and normalizes date formats such as DD-MM-YYYY or MM-DD-YYYY into ISO format (YYYY-MM-DD). Invalid rows are separated into a discarded dataset while preserving headers.', 
+            technologies: ['Python', 'CLI Development', 'Data Processing', 'Logging', 'PyTest'], 
+            tags: ['Python', 'CLI Tool', 'Data Cleaning', 'Automation'], 
+            featured: true, 
+            demoUrl: 'https://github.com/SamratGhimire01/cli-data-utility'
         }
     ];
     
@@ -270,11 +320,15 @@
   }
 
   function createProjectCard(project) {
+    const hasGallery = project.gallery && project.gallery.length > 1;
+    const hasVideo = project.videoUrl;
+    
     return `
       <div class="project-card" id="${project.id}" onclick="openProjectModal(${project.id})">
         <div class="project-image-container">
           <img src="${project.image}" alt="${project.title}" class="project-image">
-          ${project.videoUrl ? '<div class="video-badge"><i class="bx bx-video"></i> Video</div>' : ''}
+          ${hasVideo ? '<div class="video-badge"><i class="bx bx-video"></i> Video</div>' : ''}
+          ${hasGallery ? '<div class="gallery-badge"><i class="bx bx-images"></i> Gallery</div>' : ''}
         </div>
         <div class="project-content">
           <h3 class="project-title">${project.title}</h3>
@@ -291,34 +345,62 @@
 
   // --- MODAL FUNCTIONS ---
   function openProjectModal(id) {
-    const project = projects.find(p => p.id === id);
-    if (!project) return;
+    currentProject = projects.find(p => p.id === id);
+    if (!currentProject) return;
     
-    document.getElementById('modalImage').src = project.image;
-    document.getElementById('modalImage').style.display = 'block';
-    document.getElementById('modalVideo').style.display = 'none';
+    currentImageIndex = 0;
+    showingVideo = false;
+    
+    // Setup gallery or single image
+    if (currentProject.gallery && currentProject.gallery.length > 0) {
+      document.getElementById('modalImage').src = currentProject.gallery[0];
+      document.getElementById('modalImage').style.display = 'block';
+      document.getElementById('modalVideo').style.display = 'none';
+      
+      // Show gallery navigation if multiple images
+      if (currentProject.gallery.length > 1) {
+        document.getElementById('galleryNav').style.display = 'flex';
+        document.getElementById('imageCounter').style.display = 'block';
+        updateImageCounter();
+      } else {
+        document.getElementById('galleryNav').style.display = 'none';
+        document.getElementById('imageCounter').style.display = 'none';
+      }
+    } else {
+      document.getElementById('modalImage').src = currentProject.image;
+      document.getElementById('modalImage').style.display = 'block';
+      document.getElementById('galleryNav').style.display = 'none';
+      document.getElementById('imageCounter').style.display = 'none';
+    }
 
-    if (project.videoUrl) {
-      document.getElementById('modalVideo').src = project.videoUrl;
+    // Setup video if available
+    if (currentProject.videoUrl) {
+      document.getElementById('modalVideo').src = currentProject.videoUrl;
       document.getElementById('mediaToggle').style.display = 'flex';
+      
+      // Set active button
+      document.getElementById('imageToggleBtn').classList.add('active');
+      document.getElementById('videoToggleBtn').classList.remove('active');
     } else {
       document.getElementById('mediaToggle').style.display = 'none';
     }
 
+    // Populate modal body
     document.getElementById('modalBody').innerHTML = `
-      <h2 class="modal-title">${project.title}</h2>
-      <p class="modal-description">${project.fullDesc}</p>
+      <h2 class="modal-title">${currentProject.title}</h2>
+      <p class="modal-description">${currentProject.fullDesc}</p>
       <div class="modal-section" style="margin-top:2rem">
-        <h3 style="font-size:1.6rem; margin-bottom:1rem">Technolgies & Tags</h3>
+        <h3 style="font-size:1.6rem; margin-bottom:1rem">Technologies & Tags</h3>
         <div class="project-tags">
-            ${project.technologies.map(t => `<span class="tag" style="background:var(--main-color); color:white">${t}</span>`).join('')}
-            ${project.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+            ${currentProject.technologies.map(t => `<span class="tag" style="background:var(--main-color); color:white">${t}</span>`).join('')}
+            ${currentProject.tags.map(t => `<span class="tag">${t}</span>`).join('')}
         </div>
       </div>
       <div class="modal-links">
-        ${project.demoUrl ? `<a href="${project.demoUrl}" class="btn-primary" target="_blank">View Live / Code</a>` : ''}
+        ${currentProject.demoUrl ? `<a href="${currentProject.demoUrl}" class="btn-primary" target="_blank">View Live / Code</a>` : ''}
       </div>
     `;
+    
     document.getElementById('projectModal').style.display = 'block';
     document.body.style.overflow = 'hidden';
   }
@@ -327,16 +409,63 @@
     document.getElementById('projectModal').style.display = 'none';
     document.body.style.overflow = 'auto';
     document.getElementById('modalVideo').src = '';
+    document.getElementById('modalVideo').style.display = 'none';
+    document.getElementById('modalImage').style.display = 'none';
+    currentProject = null;
   }
 
   function showImage() {
+    if (!currentProject) return;
+    showingVideo = false;
     document.getElementById('modalImage').style.display = 'block';
     document.getElementById('modalVideo').style.display = 'none';
+    document.getElementById('modalVideo').pause();
+    
+    // Update active buttons
+    document.getElementById('imageToggleBtn').classList.add('active');
+    document.getElementById('videoToggleBtn').classList.remove('active');
+    
+    // Show gallery controls if applicable
+    if (currentProject.gallery && currentProject.gallery.length > 1) {
+      document.getElementById('galleryNav').style.display = 'flex';
+      document.getElementById('imageCounter').style.display = 'block';
+    }
   }
 
   function showVideo() {
+    if (!currentProject || !currentProject.videoUrl) return;
+    showingVideo = true;
     document.getElementById('modalImage').style.display = 'none';
     document.getElementById('modalVideo').style.display = 'block';
+    document.getElementById('modalVideo').play();
+    
+    // Update active buttons
+    document.getElementById('imageToggleBtn').classList.remove('active');
+    document.getElementById('videoToggleBtn').classList.add('active');
+    
+    // Hide gallery controls when showing video
+    document.getElementById('galleryNav').style.display = 'none';
+    document.getElementById('imageCounter').style.display = 'none';
+  }
+
+  function nextImage() {
+    if (!currentProject || !currentProject.gallery || showingVideo) return;
+    currentImageIndex = (currentImageIndex + 1) % currentProject.gallery.length;
+    document.getElementById('modalImage').src = currentProject.gallery[currentImageIndex];
+    updateImageCounter();
+  }
+
+  function prevImage() {
+    if (!currentProject || !currentProject.gallery || showingVideo) return;
+    currentImageIndex = (currentImageIndex - 1 + currentProject.gallery.length) % currentProject.gallery.length;
+    document.getElementById('modalImage').src = currentProject.gallery[currentImageIndex];
+    updateImageCounter();
+  }
+
+  function updateImageCounter() {
+    if (currentProject && currentProject.gallery) {
+      document.getElementById('imageCounter').textContent = `${currentImageIndex + 1}/${currentProject.gallery.length}`;
+    }
   }
 
   function viewAllProjects(cat) {
@@ -347,11 +476,30 @@
 
   function searchProjects() {
     const q = document.getElementById('searchInput').value.toLowerCase();
-    filteredProjects = projects.filter(p => p.title.toLowerCase().includes(q) || p.tags.some(t => t.toLowerCase().includes(q)));
+    filteredProjects = projects.filter(p => 
+      p.title.toLowerCase().includes(q) || 
+      p.tags.some(t => t.toLowerCase().includes(q)) ||
+      p.technologies.some(tech => tech.toLowerCase().includes(q))
+    );
     renderAllProjects();
   }
   
-  window.onclick = function(e) { if(e.target == document.getElementById('projectModal')) closeModal(); }
+  window.onclick = function(e) { 
+    if(e.target == document.getElementById('projectModal')) closeModal(); 
+  }
+
+  // Keyboard navigation for gallery
+  document.addEventListener('keydown', function(e) {
+    if (!currentProject || showingVideo) return;
+    
+    if (e.key === 'ArrowRight') {
+      nextImage();
+    } else if (e.key === 'ArrowLeft') {
+      prevImage();
+    } else if (e.key === 'Escape') {
+      closeModal();
+    }
+  });
 </script>
 </body>
 </html>
