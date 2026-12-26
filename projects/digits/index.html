@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digits | Samrat Ghimire</title>
+<meta name="description" content="Reads handwritten numbers with 98.23% test accuracy.">
+<link rel="canonical" href="https://samratghimire01.com.np/projects/digits/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Digits | Samrat Ghimire">
+<meta property="og:description" content="Reads handwritten numbers with 98.23% test accuracy.">
+<meta property="og:url" content="https://samratghimire01.com.np/projects/digits/">
+<meta property="og:image" content="https://samratghimire01.com.np/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0c0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0c0b'/%3E%3Crect x='7' y='3' width='2' height='10' fill='%23ff6547'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=my3ylgzm">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Digits","description":"Reads handwritten numbers with 98.23% test accuracy.","url":"https://samratghimire01.com.np/projects/digits/","author":{"@type":"Person","name":"Samrat Ghimire"}}</script>
+<script src="/main.js?v=my3ylgzm" defer></script>
+<script src="/hero.js?v=my3ylgzm" defer></script>
+<script src="/demo.js?v=my3ylgzm" defer></script>
+<script src="/after.js?v=my3ylgzm" defer></script>
+<script src="/parts.js?v=my3ylgzm" defer></script>
+<script src="/dots.js?v=my3ylgzm" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<article class="wrap page">
+  <p><a href="/#work">All projects</a></p>
+  <h1>Digits</h1>
+  <p class="big">I trained a network to read handwritten numbers. It gets 98.23% of the test set right, and still mixes up 4 and 9.</p>
+  <figure class="s-digits"><img src="/img/projects/digits.webp" alt="Digit recogniser app showing a drawn number one and its prediction" width="912" height="795" decoding="async"></figure>
+  <h2>The problem</h2>
+<p>Recognise a handwritten digit, 0 to 9, using only dense layers and no convolutions.</p>
+<h2>What I built</h2>
+<p>A four-layer network in PyTorch with batch normalisation, dropout and early stopping, served by FastAPI in Docker. You draw a number and it answers with its top three guesses.</p>
+<h2>The result</h2>
+<p>98.23% test accuracy on the MNIST data set.</p>
+<h2>What was hard</h2>
+<p>With plain SGD the model reached 40.47%. Switching to Adam took it to 97.67%, and batch normalisation, dropout and early stopping to 98.23%. It still confuses 4 with 9, and 3 with 5.</p>
+  <h2>Tools</h2>
+  <p>PyTorch, FastAPI, Docker</p>
+  <p class="links"><a class="btn" href="https://huggingface.co/spaces/samratghimire01/mnist-digit-recognizer">Live demo</a><a class="btn" href="https://github.com/SamratGhimire01/mnist-fastapi">Code on GitHub</a></p>
+  <p class="next"><a href="/projects/crop-clusters/"><small>Next project</small>Crop Clusters</a></p>
+</article>
+</main>
+<nav class="pill" aria-label="Main"><a href="/#how">My path</a><a href="/#work">Work</a><a href="/#contact">Contact</a></nav>
+</body>
+</html>

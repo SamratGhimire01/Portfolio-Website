@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box Office | Samrat Ghimire</title>
+<meta name="description" content="Predicts a film's worldwide revenue. A random forest cut the average error from $65 million to $40 million.">
+<link rel="canonical" href="https://samratghimire01.com.np/projects/box-office/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Box Office | Samrat Ghimire">
+<meta property="og:description" content="Predicts a film's worldwide revenue. A random forest cut the average error from $65 million to $40 million.">
+<meta property="og:url" content="https://samratghimire01.com.np/projects/box-office/">
+<meta property="og:image" content="https://samratghimire01.com.np/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0c0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0c0b'/%3E%3Crect x='7' y='3' width='2' height='10' fill='%23ff6547'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=my3ylgzm">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Box Office","description":"Predicts a film's worldwide revenue. A random forest cut the average error from $65 million to $40 million.","url":"https://samratghimire01.com.np/projects/box-office/","author":{"@type":"Person","name":"Samrat Ghimire"}}</script>
+<script src="/main.js?v=my3ylgzm" defer></script>
+<script src="/hero.js?v=my3ylgzm" defer></script>
+<script src="/demo.js?v=my3ylgzm" defer></script>
+<script src="/after.js?v=my3ylgzm" defer></script>
+<script src="/parts.js?v=my3ylgzm" defer></script>
+<script src="/dots.js?v=my3ylgzm" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<article class="wrap page">
+  <p><a href="/#work">All projects</a></p>
+  <h1>Box Office</h1>
+  <p class="big">I built a model that predicts a film's worldwide revenue and cut its average error from $65 million to $40 million. Most films had no money figures, so cleaning the data was the hard part.</p>
+  <figure class="s-box-office"><img src="/img/projects/box-office.webp" alt="Box Office predictor screen with film details on the left and a predicted revenue on the right" width="1060" height="816" decoding="async"></figure>
+  <h2>The problem</h2>
+<p>Predict a film's worldwide revenue from what is known about it: budget, genre, language, season, popularity and audience votes.</p>
+<h2>What I built</h2>
+<p>Only 17,380 of 1.4 million films listed both a budget and a revenue. After cleaning, 10,324 were usable. I trained two models, and put them behind a web app that saves each prediction to PostgreSQL.</p>
+<h2>The result</h2>
+<p>Linear regression scored R² 0.58, with an average error of $64.9 million. A random forest reached R² 0.67 and $40.4 million.</p>
+<p>Votes and popularity mostly come after release. So it is not a true forecast yet: that needs a model trained without them.</p>
+<h2>What was hard</h2>
+<p>Most films had no money figures: 1,338,978 of 1,420,364 listed a budget of zero. I kept only films with both a budget and a revenue, then turned 19 genres, the language and the release season into columns a model can read.</p>
+  <h2>Tools</h2>
+  <p>Python, scikit-learn, FastAPI, PostgreSQL, Docker</p>
+  <p class="links"><a class="btn" href="https://github.com/SamratGhimire01/box-office-predictor">Code on GitHub</a></p>
+  <p class="next"><a href="/projects/shikshaxnepal/"><small>Next project</small>ShikshaxNepal</a></p>
+</article>
+</main>
+<nav class="pill" aria-label="Main"><a href="/#how">My path</a><a href="/#work">Work</a><a href="/#contact">Contact</a></nav>
+</body>
+</html>

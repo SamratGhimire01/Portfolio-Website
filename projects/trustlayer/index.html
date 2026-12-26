@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustLayer | Samrat Ghimire</title>
+<meta name="description" content="Won HackVerse 2026 with a credit score for shops that have no bank history. Tested on made-up shops.">
+<link rel="canonical" href="https://samratghimire01.com.np/projects/trustlayer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TrustLayer | Samrat Ghimire">
+<meta property="og:description" content="Won HackVerse 2026 with a credit score for shops that have no bank history. Tested on made-up shops.">
+<meta property="og:url" content="https://samratghimire01.com.np/projects/trustlayer/">
+<meta property="og:image" content="https://samratghimire01.com.np/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0c0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0c0b'/%3E%3Crect x='7' y='3' width='2' height='10' fill='%23ff6547'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=my3ylgzl">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"TrustLayer","description":"Won HackVerse 2026 with a credit score for shops that have no bank history. Tested on made-up shops.","url":"https://samratghimire01.com.np/projects/trustlayer/","author":{"@type":"Person","name":"Samrat Ghimire"}}</script>
+<script src="/main.js?v=my3ylgzl" defer></script>
+<script src="/hero.js?v=my3ylgzl" defer></script>
+<script src="/demo.js?v=my3ylgzl" defer></script>
+<script src="/after.js?v=my3ylgzl" defer></script>
+<script src="/parts.js?v=my3ylgzl" defer></script>
+<script src="/dots.js?v=my3ylgzl" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<article class="wrap page">
+  <p><a href="/#work">All projects</a></p>
+  <h1>TrustLayer</h1>
+  <p class="big">I built the scoring engine: a credit score for shops with no bank history. My team won HackVerse 2026 with it. Tested on made-up shops.</p>
+  <figure class="s-trustlayer"><img src="/img/projects/trustlayer.webp" alt="TrustLayer cover: a trust network around one shop (designed cover, not a screenshot)" width="1200" height="750" decoding="async"><figcaption>Designed cover, not a screenshot</figcaption></figure>
+  <h2>The problem</h2>
+<p>Small shops with no bank history have nothing a lender can check, so they are hard to score.</p>
+<h2>What I built</h2>
+<p>I built the scoring engine for my team.</p>
+<ul><li>An XGBoost model that reads nine signals, such as bill payment ratio, steadiness of QR transactions and months active.</li><li>A graph of community trust, using PageRank and community detection.</li><li>A short situational quiz that sets a starting point when there is little data.</li><li>A fraud check on vouching: it flags closed groups of 3 to 10 shops that only vouch for each other.</li><li>A loan check: a request above 1.5 times the safe amount is flagged for a person to review.</li><li>A FastAPI service that returns the score, a band and the reasons behind it.</li></ul>
+<h2>How the score is made</h2>
+<p>The final score is 60% a formula I can explain line by line, 20% community trust and 20% the XGBoost model. In the formula, paid bills and steady QR payments count for 40% each, and phone top-ups for 20%. The less history a shop has, the more the quiz counts.</p>
+<h2>The result</h2>
+<p>My team won HackVerse 2026, run by Kathmandu Model College. In the final version, the model puts 95.75% of 400 test shops in the right risk band. It caught all 60 shops that should be refused. It is weakest on the best shops, where it finds 90%.</p>
+<p>All the shops are made up. This shows that the engine works, not how it would do with real borrowers. That needs real repayment data.</p>
+<h2>What was hard</h2>
+<p>The model first scored 100%. The sample data was too clean and one feature gave the answer away. I fixed both.</p>
+  <h2>Tools</h2>
+  <p>Python, XGBoost, NetworkX, FastAPI</p>
+  <p class="links"><a class="btn" href="https://github.com/SamratGhimire01/trust_layer/tree/HEAD/engine">Code on GitHub</a></p>
+  <p class="next"><a href="/projects/box-office/"><small>Next project</small>Box Office</a></p>
+</article>
+</main>
+<nav class="pill" aria-label="Main"><a href="/#how">My path</a><a href="/#work">Work</a><a href="/#contact">Contact</a></nav>
+</body>
+</html>

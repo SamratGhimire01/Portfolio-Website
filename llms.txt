@@ -1,0 +1,16 @@
+# Samrat Ghimire
+
+> Samrat Ghimire is a BCA student in Kathmandu learning to catch fraud with machine learning. HackVerse 2026 winner. Python, SQL, XGBoost.
+
+## Projects
+- [TrustLayer](https://samratghimire01.com.np/projects/trustlayer/): Won HackVerse 2026 with a credit score for shops that have no bank history. Tested on made-up shops.
+- [Box Office](https://samratghimire01.com.np/projects/box-office/): Predicts a film's worldwide revenue. A random forest cut the average error from $65 million to $40 million.
+- [ShikshaxNepal](https://samratghimire01.com.np/projects/shikshaxnepal/): Study help for Nepali students after SEE and +2. I am a co-founder.
+- [Digits](https://samratghimire01.com.np/projects/digits/): Reads handwritten numbers with 98.23% test accuracy.
+- [Crop Clusters](https://samratghimire01.com.np/projects/crop-clusters/): Groups Nepal's districts by what they harvest, with no location data.
+- [Skill_Sathi](https://samratghimire01.com.np/projects/skill-sathi/): QR codes that show a certificate is real. A college project.
+
+## Contact
+- Email: samratghimire01@gmail.com
+- [GitHub](https://github.com/SamratGhimire01)
+- [LinkedIn](https://www.linkedin.com/in/samratghimire01)

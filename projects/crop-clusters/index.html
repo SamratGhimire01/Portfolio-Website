@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop Clusters | Samrat Ghimire</title>
+<meta name="description" content="Groups Nepal's districts by what they harvest, with no location data.">
+<link rel="canonical" href="https://samratghimire01.com.np/projects/crop-clusters/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crop Clusters | Samrat Ghimire">
+<meta property="og:description" content="Groups Nepal's districts by what they harvest, with no location data.">
+<meta property="og:url" content="https://samratghimire01.com.np/projects/crop-clusters/">
+<meta property="og:image" content="https://samratghimire01.com.np/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0c0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0c0b'/%3E%3Crect x='7' y='3' width='2' height='10' fill='%23ff6547'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=my3ylgzm">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Crop Clusters","description":"Groups Nepal's districts by what they harvest, with no location data.","url":"https://samratghimire01.com.np/projects/crop-clusters/","author":{"@type":"Person","name":"Samrat Ghimire"}}</script>
+<script src="/main.js?v=my3ylgzm" defer></script>
+<script src="/hero.js?v=my3ylgzm" defer></script>
+<script src="/demo.js?v=my3ylgzm" defer></script>
+<script src="/after.js?v=my3ylgzm" defer></script>
+<script src="/parts.js?v=my3ylgzm" defer></script>
+<script src="/dots.js?v=my3ylgzm" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<article class="wrap page">
+  <p><a href="/#work">All projects</a></p>
+  <h1>Crop Clusters</h1>
+  <p class="big">I grouped Nepal's districts by what they harvest. I chose the groups that made sense over the ones that scored better.</p>
+  <figure class="s-crop-clusters"><img src="/img/projects/crop-clusters.webp" alt="Scatter plot of districts coloured into three clusters" width="565" height="455" decoding="async"></figure>
+  <h2>The problem</h2>
+<p>Can a model find Nepal's farming geography from crop production alone?</p>
+<h2>What I built</h2>
+<p>Four features per district, the average paddy, maize, millet and wheat harvest, then K-Means and DBSCAN compared.</p>
+<h2>The result</h2>
+<p>K-Means with three groups matched the Terai, the mid-hills, and the mountains with the valley, without being given any location.</p>
+<h2>What was hard</h2>
+<p>DBSCAN won two of the three scores, but it put nearly 80% of the country in one group. I chose K-Means because its groups made sense.</p>
+  <h2>Tools</h2>
+  <p>Python, Pandas, scikit-learn, PCA</p>
+  <p class="links"><a class="btn" href="https://github.com/SamratGhimire01/Nepal_Crop_Analysis_With_Unsupervise_Learing">Code on GitHub</a></p>
+  <p class="next"><a href="/projects/skill-sathi/"><small>Next project</small>Skill_Sathi</a></p>
+</article>
+</main>
+<nav class="pill" aria-label="Main"><a href="/#how">My path</a><a href="/#work">Work</a><a href="/#contact">Contact</a></nav>
+</body>
+</html>
